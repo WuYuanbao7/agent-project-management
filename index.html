@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>多Agent协作项目进度管理系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors:
+          {
+            primary: '#165DFF',
+            success: '#00B42A',
+            warning: '#FF7D00',
+            danger: '#F53F3F',
+            neutral: '#86909C',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .card-shadow {
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.07);
+      }
+      .animate-pulse-slow {
+        animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      .progress-animate {
+        transition: width 1s ease-in-out;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F7F9FC] min-h-screen">
+  <!-- 顶部导航 -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa fa-project-diagram text-primary text-2xl"></i>
+        <h1 class="text-xl font-bold text-gray-800">多Agent项目进度管理系统</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-sm text-gray-500">欢迎使用智能管理助手</span>
+        <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-all hover:shadow-lg">
+          <i class="fa fa-bell mr-1"></i> 通知
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- 数据概览 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white rounded-2xl p-6 card-shadow hover:translate-y-[-4px] transition-all">
+        <p class="text-neutral text-sm">总项目数</p>
+        <h2 class="text-3xl font-bold mt-2">8</h2>
+      </div>
+      <div class="bg-white rounded-2xl p-6 card-shadow hover:translate-y-[-4px] transition-all">
+        <p class="text-neutral text-sm">进行中</p>
+        <h2 class="text-3xl font-bold mt-2 text-primary">5</h2>
+      </div>
+      <div class="bg-white rounded-2xl p-6 card-shadow hover:translate-y-[-4px] transition-all">
+        <p class="text-neutral text-sm">风险预警</p>
+        <h2 class="text-3xl font-bold mt-2 text-warning">2</h2>
+      </div>
+      <div class="bg-white rounded-2xl p-6 card-shadow hover:translate-y-[-4px] transition-all">
+        <p class="text-neutral text-sm">已完成</p>
+        <h2 class="text-3xl font-bold mt-2 text-success">3</h2>
+      </div>
+    </div>
+
+    <!-- Agent 工作状态 -->
+    <div class="bg-white rounded-2xl p-6 mb-8 card-shadow">
+      <div class="flex justify-between items-center mb-5">
+        <h3 class="font-bold text-lg">智能 Agent 运行状态</h3>
+        <span class="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full">全部在线</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="border border-gray-100 p-4 rounded-xl flex items-center gap-3 hover:border-primary/20 hover:bg-primary/5 transition-all">
+          <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+            <i class="fa fa-database text-primary"></i>
+          </div>
+          <div>
+            <p class="font-medium">信息采集Agent</p>
+            <p class="text-xs text-green-500 flex items-center">
+              <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1 animate-pulse-slow"></span>
+              运行中
+            </p>
+          </div>
+        </div>
+        <div class="border border-gray-100 p-4 rounded-xl flex items-center gap-3 hover:border-warning/20 hover:bg-warning/5 transition-all">
+          <div class="w-8 h-8 bg-warning/10 rounded-full flex items-center justify-center">
+            <i class="fa fa-line-chart text-warning"></i>
+          </div>
+          <div>
+            <p class="font-medium">进度分析Agent</p>
+            <p class="text-xs text-green-500 flex items-center">
+              <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1 animate-pulse-slow"></span>
+              运行中
+            </p>
+          </div>
+        </div>
+        <div class="border border-gray-100 p-4 rounded-xl flex items-center gap-3 hover:border-success/20 hover:bg-success/5 transition-all">
+          <div class="w-8 h-8 bg-success/10 rounded-full flex items-center justify-center">
+            <i class="fa fa-file-text-o text-success"></i>
+          </div>
+          <div>
+            <p class="font-medium">自动汇报Agent</p>
+            <p class="text-xs text-green-500 flex items-center">
+              <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1 animate-pulse-slow"></span>
+              运行中
+            </p>
+          </div>
+        </div>
+        <div class="border border-gray-100 p-4 rounded-xl flex items-center gap-3 hover:border-danger/20 hover:bg-danger/5 transition-all">
+          <div class="w-8 h-8 bg-danger/10 rounded-full flex items-center justify-center">
+            <i class="fa fa-bell text-danger"></i>
+          </div>
+          <div>
+            <p class="font-medium">风险提醒Agent</p>
+            <p class="text-xs text-green-500 flex items-center">
+              <span class="inline-block w-2 h-2 bg-green-500 rounded-full mr-1 animate-pulse-slow"></span>
+              运行中
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 项目列表 -->
+    <div class="bg-white rounded-2xl p-6 mb-8 card-shadow">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-bold text-lg">项目进度实时监控</h3>
+        <button class="text-primary text-sm border border-primary/30 px-3 py-2 rounded-xl hover:bg-primary/5 transition-all">
+          <i class="fa fa-plus mr-1"></i> 新增项目
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="text-gray-500 text-sm border-b border-gray-100">
+              <th class="pb-4 font-medium">项目名称</th>
+              <th class="pb-4 font-medium">负责人</th>
+              <th class="pb-4 font-medium">进度</th>
+              <th class="pb-4 font-medium">状态</th>
+              <th class="pb-4 font-medium">Agent 分析</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            <tr class="border-b border-gray-50 hover:bg-gray-50 transition-all">
+              <td class="py-4">用户后台管理系统</td>
+              <td>张三</td>
+              <td>
+                <div class="w-40 h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-primary progress-animate" style="width: 75%"></div>
+                </div>
+                <span class="text-xs text-neutral mt-1">75%</span>
+              </td>
+              <td><span class="bg-primary/10 text-primary px-2.5 py-1 rounded-md text-xs">进行中</span></td>
+              <td class="text-success text-xs">进度正常，无风险</td>
+            </tr>
+            <tr class="border-b border-gray-50 hover:bg-gray-50 transition-all">
+              <td class="py-4">AI 对话接口开发</td>
+              <td>李四</td>
+              <td>
+                <div class="w-40 h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-warning progress-animate" style="width: 40%"></div>
+                </div>
+                <span class="text-xs text-neutral mt-1">40%</span>
+              </td>
+              <td><span class="bg-warning/10 text-warning px-2.5 py-1 rounded-md text-xs">进度滞后</span></td>
+              <td class="text-warning text-xs">⚠️ 可能延期，已自动提醒</td>
+            </tr>
+            <tr class="border-b border-gray-50 hover:bg-gray-50 transition-all">
+              <td class="py-4">前端页面重构</td>
+              <td>王五</td>
+              <td>
+                <div class="w-40 h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-success progress-animate" style="width: 100%"></div>
+                </div>
+                <span class="text-xs text-neutral mt-1">100%</span>
+              </td>
+              <td><span class="bg-success/10 text-success px-2.5 py-1 rounded-md text-xs">已完成</span></td>
+              <td class="text-success text-xs">项目已验收</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition-all">
+              <td class="py-4">数据可视化大屏</td>
+              <td>赵六</td>
+              <td>
+                <div class="w-40 h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-danger progress-animate" style="width: 20%"></div>
+                </div>
+                <span class="text-xs text-neutral mt-1">20%</span>
+              </td>
+              <td><span class="bg-danger/10 text-danger px-2.5 py-1 rounded-md text-xs">严重滞后</span></td>
+              <td class="text-danger text-xs">🚨 高风险，已同步负责人</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 自动周报生成 -->
+    <div class="bg-white rounded-2xl p-6 card-shadow">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-lg">AI 自动周报生成</h3>
+        <button id="generateReport" class="bg-primary text-white px-4 py-2 rounded-xl hover:bg-primary/90 hover:shadow-lg transition-all">
+          <i class="fa fa-magic mr-1"></i> 一键生成周报
+        </button>
+      </div>
+      <div id="reportBox" class="border border-gray-100 rounded-xl p-5 min-h-[200px] bg-gray-50 text-gray-700 text-sm transition-all">
+        点击右侧按钮，Agent 将自动汇总本周项目进度、风险、完成情况，生成结构化周报。
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="mt-10 py-6 text-center text-neutral text-sm">
+    <p>多Agent协作项目进度管理系统 © 2025 智能自动化解决方案</p>
+  </footer>
+
+  <script>
+    const reportBtn = document.getElementById('generateReport');
+    const reportBox = document.getElementById('reportBox');
+    
+    reportBtn.addEventListener('click', () => {
+      reportBox.innerHTML = `
+        <div class="font-bold text-base mb-2">📝 项目周报（自动生成）</div>
+        <p>【本周进度概览】</p>
+        <p>• 共 8 个项目，5 个进行中，3 个已完成</p>
+        <p>• 2 个项目存在进度滞后，1 个高风险项目</p>
+        <p>• 整体完成率：62%</p><br>
+        <p>【风险预警】</p>
+        <p>• 数据可视化大屏项目严重滞后，已通知负责人</p>
+        <p>• AI 对话接口开发存在延期风险</p><br>
+        <p>【下周计划】</p>
+        <p>• 推动滞后项目追赶进度</p>
+        <p>• 持续监控风险点，自动提醒相关人员</p>
+        <br>
+        <p class="text-primary">✅ 由 自动汇报Agent 生成 · 无需人工整理</p>
+      `;
+    });
+  </script>
+</body>
+</html>
